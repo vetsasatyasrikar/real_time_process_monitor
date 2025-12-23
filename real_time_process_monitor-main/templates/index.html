@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Real-Time Process Monitor</title>
+  <link rel="stylesheet" href="/static/style.css">
+  </head>
+<body class="cyberpunk">
+  <div class="bg-ambient"></div>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">RTPM</span>
+      <h1>Real-Time Process Monitor</h1>
+    </div>
+    <p class="subtitle">Simple CA2 dashboard — process table, CPU & memory bars, auto-refresh</p>
+  </header>
+
+  <section class="summary">
+    <div class="metric">
+      <div class="metric-title">CPU</div>
+      <div class="progress" aria-hidden="true">
+        <div id="cpuBar" class="progress-bar" style="width:0%"></div>
+      </div>
+      <div class="metric-value"><span id="cpuPercent">0</span>%</div>
+    </div>
+    <div class="metric">
+      <div class="metric-title">Memory</div>
+      <div class="progress" aria-hidden="true">
+        <div id="memBar" class="progress-bar mem" style="width:0%"></div>
+      </div>
+      <div class="metric-value"><span id="memPercent">0</span>%</div>
+    </div>
+    <div class="metric">
+      <div class="metric-title">Processes</div>
+      <div class="metric-value"><span id="procCount">0</span></div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <input id="searchBox" placeholder="Search by name or PID" />
+    <label>Sort:
+      <select id="sortBy">
+        <option value="cpu">CPU %</option>
+        <option value="memory">Memory %</option>
+        <option value="pid">PID</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
+    <label>Refresh:
+      <select id="refreshInterval">
+        <option value="2000">2s</option>
+        <option value="3000" selected>3s</option>
+        <option value="5000">5s</option>
+        <option value="10000">10s</option>
+      </select>
+    </label>
+    <button id="manualRefresh">Refresh Now</button>
+  </section>
+
+  <section class="charts">
+    <div class="chart-card">
+      <canvas id="cpuChart" height="80" aria-label="CPU usage trend" role="img"></canvas>
+    </div>
+    <div class="chart-card">
+      <canvas id="memChart" height="80" aria-label="Memory usage trend" role="img"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <table id="procTable">
+      <thead>
+        <tr>
+          <th>PID</th>
+          <th>Name</th>
+          <th>State</th>
+          <th>CPU %</th>
+          <th>Memory %</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- Process detail modal -->
+  <div id="procModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" id="modalClose">✕</button>
+      <h3 id="modalTitle">Process</h3>
+      <pre id="modalBody"></pre>
+      <div class="modal-actions">
+        <button id="terminateBtn" class="danger">Terminate</button>
+        <button id="modalRefresh">Refresh Info</button>
+      </div>
+      <div id="modalMsg" class="modal-msg"></div>
+    </div>
+  </div>
+
+  <footer>
+    <small>Auto-refresh every 3 seconds. Terminate is disabled by default for safety.</small>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
