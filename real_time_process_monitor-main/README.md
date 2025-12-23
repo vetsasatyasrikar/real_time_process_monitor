@@ -179,14 +179,3 @@ Frontend UI decisions
 Academic safety
 - Code is intentionally simple, well-commented and modular so it's explainable during viva.
 - Termination endpoint is disabled by default (`app.config['ALLOW_TERMINATE']=False`) to avoid accidental kills.
-
-Viva-ready bullets
-- Explain how `psutil` provides per-process and system metrics and why we normalize per-process values.
-- Show separation: `data_collector` (OS access), `processor` (aggregation), `app.py` + templates (presentation).
-- Describe how idle processes are identified and excluded from totals.
-- Explain UI controls: search, sort, refresh interval and why client-side filtering improves responsiveness.
-- Discuss limitations: first-call per-process CPU may be 0 until polled a second time; system CPU is sampled with small blocking interval for accuracy.
-
-If you want, I can also:
-- Add a small automated demo script that simulates load for testing terminate behavior.
-- Prepare a one-page slide for your CA2 viva summarizing components and key code snippets.
